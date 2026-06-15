@@ -1,0 +1,5 @@
+{
+  "name": "ISP Diagnostic Tool",
+  "description": "Network diagnostic app that runs speed, ping, DNS, bufferbloat, and traceroute tests to prove ISP issues.",
+  "requestFramePermissions": []
+}
