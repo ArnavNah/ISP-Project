@@ -1,20 +1,62 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# ISP Diagnostic Tool
 
-# Run and deploy your AI Studio app
+A comprehensive network diagnostic tool that runs speed, ping, DNS, bufferbloat, and traceroute tests to help prove ISP issues vs local hardware problems. Generates PDF reports with analysis and recommendations.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/ef1b1e50-3f97-4827-bbdc-d0a14732a4a0
+- **Speed Test** — Measures download throughput using Cloudflare's speed test
+- **Ping Burst** — Sends ICMP probes to measure latency, jitter, and packet loss
+- **DNS Resolution** — Compares ISP default DNS vs Cloudflare (1.1.1.1) and Google (8.8.8.8)
+- **Bufferbloat** — Detects latency spikes under load
+- **Traceroute** — Maps the network path with per-hop latency
+- **Hardware Monitor** — Tracks CPU/RAM usage during tests (proves your device is not the bottleneck)
+- **Diagnosis Engine** — Automatically analyzes results and generates a health score
+- **PDF Export** — Saves a formatted report with all metrics, findings, and recommendations
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:**  Node.js
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **Charts:** Recharts
+- **PDF:** jsPDF
+- **AI:** Google Gemini (via `@google/genai`)
 
+## Local Development
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+npm run dev
+```
+
+Set `GEMINI_API_KEY` in `.env.local` (not required for core diagnostic features).
+
+## Tests
+
+```bash
+npm test
+```
+
+## Project Structure
+
+```
+app/                    # Next.js App Router
+├── api/
+│   ├── monitor/        # SSE endpoint for CPU/RAM monitoring
+│   └── test/
+│       ├── speed/      # Speed test endpoint
+│       ├── ping/       # Ping burst endpoint
+│       ├── dns/        # DNS resolution endpoint
+│       ├── bufferbloat/ # Bufferbloat detection endpoint
+│       └── traceroute/ # Traceroute endpoint
+├── layout.tsx
+├── page.tsx            # Main UI
+└── globals.css
+lib/
+├── network-analysis.ts # Diagnosis engine logic
+├── pdf-report.ts       # PDF generation
+└── utils.ts            # Utility functions
+hooks/
+└── use-mobile.ts
+tests/                  # Unit and API tests
+```
